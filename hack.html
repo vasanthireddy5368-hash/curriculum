@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CurrHub — AI Curriculum Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ─── NAVBAR ─── -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="brand-icon">◈</span>
+      <span class="brand-name">CurrHub</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#home" class="nav-link active">Home</a></li>
+      <li><a href="#generator" class="nav-link">Generator</a></li>
+      <li><a href="#about" class="nav-link">About</a></li>
+    </ul>
+    <div class="nav-status">
+      <span class="status-dot" id="statusDot"></span>
+      <span class="status-text" id="statusText">Checking...</span>
+    </div>
+  </nav>
+
+  <!-- ─── HERO ─── -->
+  <section class="hero" id="home">
+    <div class="hero-bg">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="grid-overlay"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Powered by IBM Granite 3.3 2B via Ollama
+      </div>
+      <h1 class="hero-title">
+        Transform Skills<br />into <em>Syllabi</em>
+      </h1>
+      <p class="hero-subtitle">
+        AI-powered curriculum generation in seconds. Define your parameters,<br />
+        and let Granite design your perfect learning path.
+      </p>
+      <div class="hero-features">
+        <div class="feat">
+          <span class="feat-icon">⚡</span>
+          <span>Lightning Fast</span>
+        </div>
+        <div class="feat">
+          <span class="feat-icon">◎</span>
+          <span>Precision Focused</span>
+        </div>
+        <div class="feat">
+          <span class="feat-icon">▦</span>
+          <span>Structured Learning</span>
+        </div>
+      </div>
+      <a href="#generator" class="hero-cta">Start Generating <span class="arrow">↓</span></a>
+    </div>
+  </section>
+
+  <!-- ─── GENERATOR ─── -->
+  <section class="generator-section" id="generator">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">AI GENERATOR</span>
+        <h2 class="section-title">Create Your Curriculum</h2>
+        <p class="section-desc">Fill in your educational parameters and let Granite 3.3 2B build a complete semester-wise syllabus.</p>
+      </div>
+
+      <div class="generator-layout">
+
+        <!-- FORM CARD -->
+        <div class="form-card">
+          <div class="form-card-header">
+            <span class="form-card-icon">✦</span>
+            <h3>Input Parameters</h3>
+          </div>
+
+          <div class="form-grid" id="curriculumForm">
+
+            <div class="form-group full-width">
+              <label class="form-label">
+                <span class="label-icon">◈</span> Skill / Subject
+                <span class="required">*</span>
+              </label>
+              <input type="text" id="skill" class="form-input" placeholder="e.g., Machine Learning, Web Development, Data Science" required />
+              <span class="form-hint">The main skill or technology to teach</span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">
+                <span class="label-icon">●</span> Education Level
+                <span class="required">*</span>
+              </label>
+              <select id="level" class="form-select" required>
+                <option value="">Select Level</option>
+                <option value="Diploma">Diploma</option>
+                <option value="BTech / Bachelor's">BTech / Bachelor's</option>
+                <option value="Masters">Master's / Degree</option>
+                <option value="Certification">Professional Certification</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">
+                <span class="label-icon">◷</span> Number of Semesters
+                <span class="required">*</span>
+              </label>
+              <select id="semesters" class="form-select" required>
+                <option value="">Select Duration</option>
+                <option value="2">2 Semesters (1 year)</option>
+                <option value="4">4 Semesters (2 years)</option>
+                <option value="6">6 Semesters (3 years)</option>
+                <option value="8">8 Semesters (4 years)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">
+                <span class="label-icon">⊛</span> Weekly Hours
+                <span class="optional">(Optional)</span>
+              </label>
+              <input type="text" id="weeklyHours" class="form-input" placeholder="e.g., 20-25" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">
+                <span class="label-icon">⊕</span> Industry Focus
+                <span class="optional">(Optional)</span>
+              </label>
+              <input type="text" id="industryFocus" class="form-input" placeholder="e.g., AI, Web, Finance, Healthcare" />
+            </div>
+
+            <div class="form-actions full-width">
+              <button class="btn-generate" id="generateBtn" onclick="generateCurriculum()">
+                <span class="btn-text">Generate Curriculum</span>
+                <span class="btn-icon">→</span>
+              </button>
+              <button class="btn-clear" onclick="clearForm()">Clear</button>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- INFO CARD -->
+        <div class="info-card">
+          <div class="info-illustration">
+            <div class="ill-circle ill-c1"></div>
+            <div class="ill-circle ill-c2"></div>
+            <div class="ill-circle ill-c3"></div>
+            <div class="ill-icon">🎓</div>
+          </div>
+          <h3 class="info-title">Build Your Vision</h3>
+          <p class="info-desc">Create comprehensive, industry-aligned curricula with AI in seconds</p>
+          <ul class="info-checks">
+            <li><span class="check">✓</span> AI-Powered Design</li>
+            <li><span class="check">✓</span> Flexible Durations</li>
+            <li><span class="check">✓</span> Industry-Focused</li>
+            <li><span class="check">✓</span> Export Ready</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── LOADING ─── -->
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="loading-card">
+      <div class="loader-ring">
+        <div class="loader-ring-inner"></div>
+      </div>
+      <h3 class="loading-title">Generating Curriculum</h3>
+      <p class="loading-desc" id="loadingDesc">Granite 3.3 2B is designing your learning path...</p>
+      <div class="loading-steps">
+        <div class="step active" id="step1">Analyzing parameters</div>
+        <div class="step" id="step2">Creating course structure</div>
+        <div class="step" id="step3">Generating topics</div>
+        <div class="step" id="step4">Finalizing curriculum</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── RESULTS ─── -->
+  <section class="results-section" id="resultsSection" style="display:none;">
+    <div class="container">
+
+      <!-- Summary Bar -->
+      <div class="results-header">
+        <div class="results-meta">
+          <span class="results-title" id="resultsTitle">Curriculum Ready</span>
+          <div class="results-tags" id="resultsTags"></div>
+        </div>
+        <div class="results-actions">
+          <button class="btn-export pdf" id="downloadPdfBtn" onclick="downloadPDF()">
+            <span>⬇</span> Download PDF
+          </button>
+          <button class="btn-export json" id="downloadJsonBtn" onclick="downloadJSON()">
+            <span>{ }</span> Export JSON
+          </button>
+        </div>
+      </div>
+
+      <!-- Stats Strip -->
+      <div class="stats-strip" id="statsStrip"></div>
+
+      <!-- Semester Accordions -->
+      <div class="semesters-container" id="semestersContainer"></div>
+
+      <!-- Capstone -->
+      <div class="capstone-card" id="capstoneCard"></div>
+
+    </div>
+  </section>
+
+  <!-- ─── ABOUT ─── -->
+  <section class="about-section" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text">
+          <span class="section-label">ABOUT CURRHUB</span>
+          <h2>Why Choose CurrHub?</h2>
+          <p>CurrHub is an AI-powered curriculum generation platform that transforms educational skills into comprehensive, semester-wise syllabi in minutes. Our mission is to empower educators, institutions, and organizations to create structured, industry-aligned learning paths without the hassle of manual curriculum design.</p>
+          <div class="about-features">
+            <div class="about-feat">
+              <span class="af-icon">⚡</span>
+              <div>
+                <strong>Speed</strong>
+                <p>Generate complete curricula instantly with AI intelligence</p>
+              </div>
+            </div>
+            <div class="about-feat">
+              <span class="af-icon">◎</span>
+              <div>
+                <strong>Quality</strong>
+                <p>Industry-aligned courses with real-world relevance</p>
+              </div>
+            </div>
+            <div class="about-feat">
+              <span class="af-icon">▦</span>
+              <div>
+                <strong>Flexibility</strong>
+                <p>Customize for any duration, level, or domain</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="about-tech">
+          <span class="section-label">TECH STACK</span>
+          <div class="tech-grid">
+            <div class="tech-pill">IBM Granite 3.3 2B</div>
+            <div class="tech-pill">FastAPI</div>
+            <div class="tech-pill">Ollama</div>
+            <div class="tech-pill">ReportLab</div>
+            <div class="tech-pill">Python</div>
+            <div class="tech-pill">HTML5 / CSS3</div>
+            <div class="tech-pill">JavaScript</div>
+            <div class="tech-pill">Local Inference</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <span class="brand-name">◈ CurrHub</span>
+        <span class="footer-sep">—</span>
+        <span class="footer-tagline">AI-Powered Curriculum Design</span>
+      </div>
+      <p class="footer-note">Powered by IBM Granite 3.3 2B via Ollama · Local inference · No cloud API keys required</p>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

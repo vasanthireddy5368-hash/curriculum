@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎓 GenAI Curriculum Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a href="#home" class="nav-logo" onclick="showSection('home')">
+                🎓 <span>CurrHub</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link active" onclick="showSection('home', this)">Home</a></li>
+                <li><a href="#generator" class="nav-link" onclick="showSection('generator', this)">Generator</a></li>
+                <li><a href="#about" class="nav-link" onclick="showSection('about', this)">About</a></li>
+                <li><a href="#contact" class="nav-link" onclick="showSection('contact', this)">Contact</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()">☰</button>
+        </div>
+    </nav>
+
+    <!-- SECTION: HOME -->
+    <section id="home" class="section active">
+
+        <!-- Hero -->
+        <div class="hero">
+            <div class="hero-bg-blob blob1"></div>
+            <div class="hero-bg-blob blob2"></div>
+            <div class="hero-content">
+                <div class="hero-badge">✦ AI-Powered Education</div>
+                <h1 class="hero-title">
+                    Transform Skills<br>
+                    <span class="gradient-text">into Syllabi</span>
+                </h1>
+                <p class="hero-subtitle">AI-Powered Curriculum Generation in Minutes — powered by IBM Granite 3.3 2B</p>
+                <div class="hero-actions">
+                    <button class="btn-primary" onclick="showSection('generator', document.querySelector('[href=\'#generator\']'))">
+                        ✦ Start Building
+                    </button>
+                    <button class="btn-ghost" onclick="showSection('about', document.querySelector('[href=\'#about\']'))">
+                        Learn More →
+                    </button>
+                </div>
+                <div class="hero-icons">
+                    <span class="hero-icon">🧠</span>
+                    <span class="hero-icon-divider">⚡</span>
+                    <span class="hero-icon">🎯</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feature Cards -->
+        <div class="features-section">
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Lightning Fast</h3>
+                    <p>Generate comprehensive syllabi in seconds with AI-powered intelligence</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Precision Focused</h3>
+                    <p>Create industry-aligned curricula tailored to your specific educational needs</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📐</div>
+                    <h3>Structured Learning</h3>
+                    <p>Semester-wise organization with courses, topics, and credit allocation</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📄</div>
+                    <h3>Export Ready</h3>
+                    <p>Download as professional PDF or JSON for immediate institutional use</p>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- SECTION: GENERATOR -->
+    <section id="generator" class="section">
+        <div class="generator-layout">
+
+            <!-- LEFT: Form -->
+            <div class="form-panel">
+                <div class="panel-header">
+                    <span class="panel-icon">📋</span>
+                    <div>
+                        <h2>Create Your Curriculum</h2>
+                        <p>Fill in the details to generate a comprehensive semester-wise syllabus</p>
+                    </div>
+                </div>
+
+                <form id="curriculumForm" class="curriculum-form" onsubmit="return false;">
+
+                    <div class="form-group">
+                        <label for="skill">
+                            <span class="label-icon">🧠</span> Skill <span class="required">*</span>
+                        </label>
+                        <input type="text" id="skill" name="skill" placeholder="e.g., Machine Learning, Full Stack Development" required>
+                        <small>The main skill or technology you want to teach</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="level">
+                            <span class="label-icon">🎓</span> Education Level <span class="required">*</span>
+                        </label>
+                        <select id="level" name="level" required>
+                            <option value="">Select Level</option>
+                            <option value="Diploma">Diploma</option>
+                            <option value="BTech">BTech / Bachelor's</option>
+                            <option value="Masters">Master's / Degree</option>
+                            <option value="Certification">Professional Certification</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="semesters">
+                            <span class="label-icon">📅</span> Number of Semesters <span class="required">*</span>
+                        </label>
+                        <select id="semesters" name="semesters" required>
+                            <option value="">Select Duration</option>
+                            <option value="2">2 Semesters (1 year)</option>
+                            <option value="4">4 Semesters (2 years)</option>
+                            <option value="6">6 Semesters (3 years)</option>
+                            <option value="8">8 Semesters (4 years)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="weekly_hours">
+                            <span class="label-icon">🕐</span> Weekly Hours <span class="optional">(Optional)</span>
+                        </label>
+                        <input type="text" id="weekly_hours" name="weekly_hours" placeholder="e.g., 20-25">
+                        <small>Hours per week dedicated to the course</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="industry_focus">
+                            <span class="label-icon">🏭</span> Industry Focus <span class="optional">(Optional)</span>
+                        </label>
+                        <input type="text" id="industry_focus" name="industry_focus" placeholder="e.g., AI, Web, Finance, Healthcare">
+                        <small>Specific industry or domain focus</small>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn-generate" id="generateBtn" onclick="generateCurriculum()">
+                            ✦ Generate
+                        </button>
+                        <button type="button" class="btn-clear" onclick="clearForm()">Clear</button>
+                    </div>
+
+                </form>
+            </div>
+
+            <!-- RIGHT: Vision Panel / Results -->
+            <div class="results-panel">
+
+                <!-- Default Vision Card -->
+                <div class="vision-card" id="visionCard">
+                    <div class="vision-graphic">🚀</div>
+                    <h3>Build Your Vision</h3>
+                    <p>Create comprehensive, industry-aligned curricula with AI in seconds</p>
+                    <ul class="vision-checklist">
+                        <li>✓ AI-Powered Design</li>
+                        <li>✓ Flexible Durations</li>
+                        <li>✓ Industry-Focused</li>
+                        <li>✓ Export Ready</li>
+                    </ul>
+                </div>
+
+                <!-- Loading State -->
+                <div class="loading-state" id="loadingState" style="display:none;">
+                    <div class="spinner"></div>
+                    <p>Generating your curriculum with IBM Granite AI...</p>
+                    <small>This may take 15–60 seconds</small>
+                </div>
+
+                <!-- Results Container -->
+                <div id="resultsContainer" style="display:none;">
+                    <div class="results-header">
+                        <div>
+                            <h2 id="resultTitle"></h2>
+                            <p id="resultMeta"></p>
+                        </div>
+                        <div class="download-actions">
+                            <button class="btn-download pdf" id="downloadPdfBtn" onclick="downloadPDF()">📄 Download PDF</button>
+                            <button class="btn-download json" id="downloadJsonBtn" onclick="downloadJSON()">📦 Download JSON</button>
+                        </div>
+                    </div>
+
+                    <div class="summary-cards" id="summaryCards"></div>
+                    <div id="semestersList"></div>
+                    <div class="capstone-card" id="capstoneCard" style="display:none;">
+                        <h3>🏆 Capstone Project</h3>
+                        <p id="capstoneText"></p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: ABOUT -->
+    <section id="about" class="section">
+        <div class="about-container">
+            <div class="about-hero-bg blob3"></div>
+            <div class="about-header">
+                <h2 class="gradient-text">About CurrHub</h2>
+                <p>CurrHub is an AI-powered curriculum generation platform that transforms educational skills into comprehensive, semester-wise syllabi in minutes.</p>
+                <p>Our mission is to empower educators, institutions, and organizations to create structured, industry-aligned learning paths without the hassle of manual curriculum design.</p>
+            </div>
+
+            <h3 class="about-section-title">Why Choose CurrHub?</h3>
+            <div class="about-reasons">
+                <div class="reason"><span class="reason-label">Speed:</span> Generate complete curricula instantly with AI intelligence</div>
+                <div class="reason"><span class="reason-label">Quality:</span> Industry-aligned courses with real-world relevance</div>
+                <div class="reason"><span class="reason-label">Flexibility:</span> Customize for any duration, level, or domain</div>
+                <div class="reason"><span class="reason-label">Export Ready:</span> Download as PDF or JSON for immediate use</div>
+            </div>
+
+            <div class="about-cards">
+                <div class="about-card">
+                    <div class="about-card-icon">🤖</div>
+                    <h4>AI-Powered</h4>
+                    <p>Advanced LLM technology for intelligent curriculum design</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-card-icon">⚡</div>
+                    <h4>Lightning Fast</h4>
+                    <p>Generate complete syllabi in seconds</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-card-icon">🎯</div>
+                    <h4>Precision</h4>
+                    <p>Tailored to your specific educational needs</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: CONTACT -->
+    <section id="contact" class="section">
+        <div class="contact-container">
+            <div class="contact-card">
+                <h2 class="gradient-text">Get In Touch</h2>
+                <p>Have questions or feedback? We'd love to hear from you!</p>
+                <div class="contact-form">
+                    <div class="form-group">
+                        <label>Name</label>
+                        <input type="text" placeholder="Your name">
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" placeholder="your@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Subject</label>
+                        <input type="text" placeholder="Message subject">
+                    </div>
+                    <div class="form-group">
+                        <label>Message</label>
+                        <textarea placeholder="Your message..." rows="5"></textarea>
+                    </div>
+                    <button class="btn-primary full-width" onclick="alert('Message sent! (Demo only)')">Send Message 📨</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
